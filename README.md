@@ -1,53 +1,54 @@
 <div align="center">
 
-# TWICEAPP
-**Cliente competitivo de baja latencia para HaxBall · By Lyn**
+# TwiceAPP
+**Cliente ligero y rápido para jugar HaxBall · By Lyn**
 
-![Versión](https://img.shields.io/badge/versión-v0.2.6-FF5FA2?style=for-the-badge)
-![Plataforma](https://img.shields.io/badge/Windows-10%20%2F%2011%20(x64)-181B25?style=for-the-badge)
+![Versión](https://img.shields.io/badge/BETA-v0.2.8-FF5FA2?style=for-the-badge)
+![Plataforma](https://img.shields.io/badge/Windows-10%20%2F%2011-181B25?style=for-the-badge)
 ![Formato](https://img.shields.io/badge/Portable-Sin%20instalación-FCC89B?style=for-the-badge)
 
 </div>
 
 ---
 
-## Cómo obtener la app
+## Cómo obtenerla
 
-> **Este repositorio es únicamente informativo** (novedades, historial de cambios y hoja de ruta). No se alojan archivos `.exe` aquí.
+> **Este repositorio es solo informativo** (novedades y próximas funciones). Aquí no se suben archivos descargables.
 >
-> **Para solicitar la app, escribir a mi Discord:** `@imalwaysnayeon`
+> **Para pedir la app, escríbeme a Discord:** `@imalwaysnayeon`
 
 ---
 
-## ¿Qué es TWICEAPP?
+## ¿Qué incluye hoy? (`BETA v0.2.8`)
 
-**TWICEAPP** es un cliente portable de escritorio pensado para jugar HaxBall con el menor *input lag* posible, estabilidad en pantalla completa y herramientas prácticas integradas, sin instalar extensiones ni modificar permanentemente tu PC.
-
-### Funciones actuales (`v0.2.6`)
-
-* **Motor D3D11 de baja latencia:** Elimina la cola de V-Sync con renderizado limpio y optimizado para Windows 11.
-* **4 perfiles de FPS adaptativos (en vivo, sin reiniciar):**
-  * `1× Hz` — Base (igual a tu monitor, consumo mínimo).
-  * `2× Hz` — Competitivo recomendado (menor *input lag* real sin saturar GPU).
-  * `3× Hz` — Turbo (hasta 300 FPS).
-  * `Libre` — Motor C++ puro experimental hasta 600 FPS.
-* **Optimización de Canvas 2D en vivo:** Escala de resolución independiente para la cancha (`100%`, `85%`, `75%`, `60%`) manteniendo el chat nítido, más **Canvas Opaco y Ligero** (`alpha: false`, sin `shadowBlur` costoso y corrección del bug `desynchronized`).
-* **Ahorro inteligente automático:** Limita el consumo en el Lobby, baja a 30 FPS y recorta RAM al minimizar, y protege el chat para tipear con **0 ms de delay**.
-* **Optimizador nativo reversible:** Prioridad `AboveNormal`, Anti-EcoQoS en Windows 11, bloqueo de suspensión en partido y pantalla completa `F11` Win32 con barra superior opcional.
-* **Limpieza y comodidad:** Bloqueo integrado de anuncios y barra web, atajos 100% remapeables (incluye botones laterales del mouse), seguro anti-cierre en sala y copiado automático de link (`Ctrl + Shift + C` o botón `🔗`).
-* **Discord Rich Presence:** Muestra tu estado en tiempo real (*En el Lobby* / *En partida*) con el logo oficial de **TWICEAPP**.
+* **Más fluidez y menos retraso:** Elige tus FPS en vivo sin reiniciar, ajusta la **calidad gráfica** (**Alta**, **Media** o **Baja**) y aprovecha prioridad automática al jugar en pantalla completa (`F11`).
+* **Visuales de cancha en vivo:**
+  * **Pantalla estirada** (`16:10`, `4:3` y `5:4`) sin deformar el chat ni los menús.
+  * **Modo Espejo (`F4`):** Juega siempre desde el lado Red con nombres derechos y controles ajustados solos.
+  * **Zoom de cámara** ajustable en vivo + atajos rápidos.
+  * **Claridad visual:** Líneas delgadas, cancha limpia, pelota más visible y anillo opcional con los colores de TwiceAPP.
+  * **Modo Puro:** Apaga todos los mods visuales en 1 clic para volver al aspecto original.
+* **Comodidad diaria:** Sin anuncios, chat compacto o escondido (`F3`), volumen fino en la barra superior, copiar link de sala en un toque, atajos personalizables y estado en Discord (*En menú* / *En sala*).
 
 ---
 
-## Novedades de la `v0.2.6`
+## Próxima actualización — `BETA v0.3.0`
 
-* **Discord Rich Presence integrado** con estado dinámico y enlace directo a novedades.
-* **Corrección de portapapeles:** Ahora copiar el link de la sala funciona tanto desde el botón `Copy` nativo como con `Ctrl + Shift + C` o el botón `🔗` de la barra superior.
-* **Barra superior visible en `F11`:** Acceso directo al contador de FPS, audio, link y ajustes en pantalla completa (opcional desde `F9`).
+- [ ] **Lobby propio de TwiceAPP:** Pestañas (*Todas*, *Favoritas* y *Recientes*), buscador, panel de novedades y filtros rápidos (ocultar llenas, con contraseña o con mucho ping).
+- [ ] **Nuevo menú de ajustes:** Rediseño completo más ordenado y fácil de usar.
+- [ ] **Volumen separado por sonido:** Barras independientes para **pelota**, **gol**, **público**, **chat** y **menciones** (con alerta si te nombran estando de espectador).
+- [ ] **Gráfico clásico de Ping y FPS:** Personalizable y movible a cualquiera de las 4 esquinas.
+- [ ] **Zoom exacto con números:** Guarda perfiles listos para *Futsal*, *Big* o *1v1*.
+- [ ] **Extras:** Selector rápido de `/avatar`, compartir tu configuración con amigos mediante un código y privacidad del nombre de sala en Discord.
 
 ---
 
-## Próximas versiones (Roadmap)
+## Más adelante — `BETA v0.4.0`
 
-- [ ] **`v0.2.7` — Visuales de Cancha:** Resolución estirada por razón de aspecto (`16:10`, `4:3`, `5:4`), **Modo Espejo** (siempre jugar como Red con textos derechos e inversión de controles), zoom de cámara, líneas delgadas y botón **Modo Puro**.
-- [ ] **`v0.3` — Lobby TWICEAPP & Telemetría:** Lobby personalizado (Todas / Favoritas / Últimas visitadas + panel de novedades) y reemplazo de la barra de FPS por el gráfico clásico de
+- [ ] **Clips y Replays:** Guardado rápido de jugadas en video (MP4) y organizador automático de replays.
+
+---
+
+<div align="center">
+<sub>Desarrollado por <b>Lyn</b> · TwiceAPP</sub>
+</div>
