@@ -17,18 +17,42 @@
 >
 > **Para pedir la app, escríbeme a Discord:** `@imalwaysnayeon`
 
+# TwiceAPP — BETA v0.2.9
+
+Actualización enfocada en fluidez real, reducción de latencia de entrada y corrección de bugs visuales reportados en `v0.2.8`.
+
 ---
 
-## ¿Qué incluye hoy? (`BETA v0.2.8`)
+## Rendimiento, FPS reales y baja latencia
 
-* **Más fluidez y menos retraso:** Elige tus FPS en vivo sin reiniciar, ajusta la **calidad gráfica** (**Alta**, **Media** o **Baja**) y aprovecha prioridad automática al jugar en pantalla completa (`F11`).
-* **Visuales de cancha en vivo:**
-  * **Pantalla estirada** (`16:10`, `4:3` y `5:4`) sin deformar el chat ni los menús.
-  * **Modo Espejo (`F4`):** Juega siempre desde el lado Red con nombres derechos y controles ajustados solos.
-  * **Zoom de cámara** ajustable en vivo + atajos rápidos.
-  * **Claridad visual:** Líneas delgadas, cancha limpia, pelota más visible y anillo opcional con los colores de TwiceAPP.
-  * **Modo Puro:** Apaga todos los mods visuales en 1 clic para volver al aspecto original.
-* **Comodidad diaria:** Sin anuncios, chat compacto o escondido (`F3`), volumen fino en la barra superior, copiar link de sala en un toque, atajos personalizables y estado en Discord (*En menú* / *En sala*).
+- **Nuevo Frame Pacer sin límite de 4 ms (Zero-GC):** se reemplazó el temporizador por `setTimeout` por un *pacer* montado sobre `requestAnimationFrame` desbloqueado, eliminando el tope artificial de ~170–200 FPS y el *frame pacing* irregular.
+- **Desbloqueo real en WebView2:** se añadieron los argumentos `--disable-frame-rate-limit`, `--disable-gpu-vsync` y `--use-angle=d3d11` para destrabar el compositor de Chromium y mejorar la consistencia en GPUs dedicadas.
+- **Multiplicadores fieles a los Hz del monitor (`1× / 2× / 3× / Libre`):** detección precisa de la tasa de refresco mediante Win32 (`MonitorFromWindow` + `EnumDisplaySettings`), con actualización automática al mover la ventana entre monitores o cambiar la configuración de pantalla (p. ej. 100 / 200 / 300 FPS en 100 Hz, y hasta 600 FPS en `Libre`).
+- **Cero spam de IPC al jugar:** las teclas de movimiento (`WASD`, flechas) y patada ya no envían mensajes a C#; el puente JS ↔ C# se activa únicamente con los atajos configurados.
+- **Tráfico de HaxBall sin interceptar:** los filtros de red (`WebResourceRequested`) se limitaron exclusivamente a dominios publicitarios, evitando pausar peticiones del juego y protegiendo reCAPTCHA al crear salas.
+- **Anti-EcoQoS en primer plano:** desactivación del Modo Eficiencia de Windows activa tanto en modo ventana como en `F11` mientras la app tiene foco, manteniendo la **Prioridad Alta** exclusiva para pantalla completa (`F11`).
+
+---
+
+## Correcciones visuales y Canvas 2D
+
+- **Modo Espejo (`F4`) — Avatares y controles:**
+  - Los avatares dentro de las chapas ahora se muestran orientados al derecho y con el relleno/camiseta intacto en todas las calidades.
+  - Se permite patear con `Ctrl Izquierdo` en Modo Espejo sin alterar el movimiento horizontal.
+- **Calidad Baja sin avatares:** ahora oculta correctamente los avatares dentro de las chapas sin borrar nicks (incluidos nombres cortos), pelota ni postes.
+- **Anillo TwiceAPP universal:** el cambio de magenta a durazno al patear funciona en cualquier PC y con cualquier tecla asignada, leyendo los controles de HaxBall desde `localStorage` y detectando visualmente el borde blanco de la chapa local.
+- **Zoom alejado (`< 1.00×`):** corregida la limpieza de fondo en pantallas con escalado DPI de Windows (sin bordes negros ni estelas).
+- **Coherencia con Modo Puro:** activar cualquier ajuste visual de cancha desactiva automáticamente el Modo Puro.
+
+---
+
+## Interfaz, Chat y Bloqueo de Anuncios
+
+- **Bloqueo de anuncios sin recortes de UI:** lista ampliada de redes publicitarias (Google Ads, Playwire/Intergi, AdinPlay, NitroPay, Venatus, entre otras) y expansión limpia del `iframe` del juego a `100vw × 100vh` sin dejar franjas vacías ni pantalla negra.
+- **Transparencia del chat funcional:** detección dinámica del contenedor real del chat en sala; aplica la opacidad en vivo y vuelve al `100%` automáticamente al hacer clic para escribir.
+- **Limpieza y atajos reasignables:**
+  - Se eliminó la opción redundante **Ocultar chat (`F3`)** (HaxBall ya incluye su propio botón nativo).
+  - Sincronización exacta de atajos personalizados entre WPF y JS (incluyendo letras y teclado numérico) sin interferir al escribir en el chat.
 
 ---
 
