@@ -1,9 +1,9 @@
 <div align="center">
 
 # TwiceAPP
-**Cliente ligero y rápido para jugar HaxBall · By Lyn**
+**Cliente privado, ligero y competitivo para jugar HaxBall · By Lyn**
 
-![Versión](https://img.shields.io/badge/BETA-v0.2.8-FF5FA2?style=for-the-badge)
+![Versión](https://img.shields.io/badge/RELEASE-v1.0.0-FF5FA2?style=for-the-badge)
 ![Plataforma](https://img.shields.io/badge/Windows-10%20%2F%2011-181B25?style=for-the-badge)
 ![Formato](https://img.shields.io/badge/Portable-Sin%20instalación-FCC89B?style=for-the-badge)
 
@@ -13,65 +13,62 @@
 
 ## Cómo obtenerla
 
-> **Este repositorio es solo informativo** (novedades y próximas funciones). Aquí no se suben archivos descargables.
+> **TwiceAPP es una aplicación privada y este repositorio es solo informativo** (novedades y registro de versiones). Aquí no se suben archivos descargables.
 >
-> **Para pedir la app, escríbeme a Discord:** `@imalwaysnayeon`
-
-# TwiceAPP — BETA v0.2.9
-
-Actualización enfocada en fluidez real, reducción de latencia de entrada y corrección de bugs visuales reportados en `v0.2.8`.
+> **Para solicitar acceso a la app, escríbeme a Discord:** `@imalwaysnayeon`
 
 ---
 
-## Rendimiento, FPS reales y baja latencia
+# TwiceAPP — v1.0.0 (Lanzamiento Oficial)
 
-- **Nuevo Frame Pacer sin límite de 4 ms (Zero-GC):** se reemplazó el temporizador por `setTimeout` por un *pacer* montado sobre `requestAnimationFrame` desbloqueado, eliminando el tope artificial de ~170–200 FPS y el *frame pacing* irregular.
-- **Desbloqueo real en WebView2:** se añadieron los argumentos `--disable-frame-rate-limit`, `--disable-gpu-vsync` y `--use-angle=d3d11` para destrabar el compositor de Chromium y mejorar la consistencia en GPUs dedicadas.
-- **Multiplicadores fieles a los Hz del monitor (`1× / 2× / 3× / Libre`):** detección precisa de la tasa de refresco mediante Win32 (`MonitorFromWindow` + `EnumDisplaySettings`), con actualización automática al mover la ventana entre monitores o cambiar la configuración de pantalla (p. ej. 100 / 200 / 300 FPS en 100 Hz, y hasta 600 FPS en `Libre`).
-- **Cero spam de IPC al jugar:** las teclas de movimiento (`WASD`, flechas) y patada ya no envían mensajes a C#; el puente JS ↔ C# se activa únicamente con los atajos configurados.
-- **Tráfico de HaxBall sin interceptar:** los filtros de red (`WebResourceRequested`) se limitaron exclusivamente a dominios publicitarios, evitando pausar peticiones del juego y protegiendo reCAPTCHA al crear salas.
-- **Anti-EcoQoS en primer plano:** desactivación del Modo Eficiencia de Windows activa tanto en modo ventana como en `F11` mientras la app tiene foco, manteniendo la **Prioridad Alta** exclusiva para pantalla completa (`F11`).
+Primera versión estable y oficial de **TwiceAPP**, diseñada desde cero para ofrecer la máxima fluidez nativa en cancha, mínima latencia de entrada y una interfaz propia sin anuncios ni distracciones del navegador.
 
 ---
 
-## Correcciones visuales y Canvas 2D
+## Rendimiento, Fluidez y Baja Latencia
 
-- **Modo Espejo (`F4`) — Avatares y controles:**
-  - Los avatares dentro de las chapas ahora se muestran orientados al derecho y con el relleno/camiseta intacto en todas las calidades.
-  - Se permite patear con `Ctrl Izquierdo` en Modo Espejo sin alterar el movimiento horizontal.
-- **Calidad Baja sin avatares:** ahora oculta correctamente los avatares dentro de las chapas sin borrar nicks (incluidos nombres cortos), pelota ni postes.
-- **Anillo TwiceAPP universal:** el cambio de magenta a durazno al patear funciona en cualquier PC y con cualquier tecla asignada, leyendo los controles de HaxBall desde `localStorage` y detectando visualmente el borde blanco de la chapa local.
-- **Zoom alejado (`< 1.00×`):** corregida la limpieza de fondo en pantallas con escalado DPI de Windows (sin bordes negros ni estelas).
-- **Coherencia con Modo Puro:** activar cualquier ajuste visual de cancha desactiva automáticamente el Modo Puro.
+- **Sincronización nativa de frames (`1×` VSync real) y perfiles desbloqueados (`2× / 3× / Libre`):** entrega de frames en fase directa con Windows DWM / DirectComposition para eliminar el *micro-judder* en el balón y las fichas, con detección exacta de los Hz del monitor mediante Win32 (`QueryDisplayConfig`).
+- **DirectFlip en pantalla completa (`F11`):** auto-ocultado de la barra superior y silencio de IPC de FPS en partida para reducir latencia de presentación, manteniendo la pestaña rápida (`▼`/`▲`) para mostrar u ocultar la barra cuando quieras.
+- **Motor Canvas 2D optimizado (*Zero-GC*):** contexto opaco (`alpha: false`), soporte opcional de baja latencia (`desynchronized`), hooks selectivos sin pausas del recolector de basura, eliminación del *layout reflow* del chat y predicción por frame configurable.
+- **Gestión nativa de procesos:** desactivación de EcoQoS / *Power Throttling* en primer plano, resolución de temporizador de 1 ms y prioridad automática sobre los procesos de WebView2 (`Above Normal` en ventana y `High` en `F11`) para mantener la fluidez incluso con otras apps abiertas.
+- **Bloqueo total de anuncios y rastreadores:** filtrado directo a nivel de red sin afectar a HaxBall ni a reCAPTCHA, con expansión limpia del juego a pantalla completa.
 
 ---
 
-## Interfaz, Chat y Bloqueo de Anuncios
+## Lobby Nativo, Replays y Utilidades
 
-- **Bloqueo de anuncios sin recortes de UI:** lista ampliada de redes publicitarias (Google Ads, Playwire/Intergi, AdinPlay, NitroPay, Venatus, entre otras) y expansión limpia del `iframe` del juego a `100vw × 100vh` sin dejar franjas vacías ni pantalla negra.
-- **Transparencia del chat funcional:** detección dinámica del contenedor real del chat en sala; aplica la opacidad en vivo y vuelve al `100%` automáticamente al hacer clic para escribir.
-- **Limpieza y atajos reasignables:**
-  - Se eliminó la opción redundante **Ocultar chat (`F3`)** (HaxBall ya incluye su propio botón nativo).
-  - Sincronización exacta de atajos personalizados entre WPF y JS (incluyendo letras y teclado numérico) sin interferir al escribir en el chat.
-
----
-
-## Próxima actualización — `BETA v0.3.0`
-
-- [ ] **Lobby propio de TwiceAPP:** Pestañas (*Todas*, *Favoritas* y *Recientes*), buscador, panel de novedades y filtros rápidos (ocultar llenas, con contraseña o con mucho ping).
-- [ ] **Nuevo menú de ajustes:** Rediseño completo más ordenado y fácil de usar.
-- [ ] **Volumen separado por sonido:** Barras independientes para **pelota**, **gol**, **público**, **chat** y **menciones** (con alerta si te nombran estando de espectador).
-- [ ] **Gráfico clásico de Ping y FPS:** Personalizable y movible a cualquiera de las 4 esquinas.
-- [ ] **Zoom exacto con números:** Guarda perfiles listos para *Futsal*, *Big* o *1v1*.
-- [ ] **Extras:** Selector rápido de `/avatar`, compartir tu configuración con amigos mediante un código y privacidad del nombre de sala en Discord.
+- **Lobby propio de TwiceAPP:** buscador en tiempo real, pestañas (*Todas*, *Favoritas* y *Recientes*), filtros rápidos (ocultar llenas, vacías, con contraseña o por región/distancia), entrada directa por link o código de sala y manejo limpio de contraseñas y desconexiones.
+- **Replays `.hbr2` automáticos:** guardado directo y silencioso en `Documentos\TWICEAPP\Replays` con fecha y nombre de sala (sin ventanas de descarga) y botón en el Lobby para abrir tu carpeta en un clic.
+- **Menú de ajustes rediseñado (`F2`):** interfaz ordenada por secciones, gestor integrado de clave Auth de HaxBall, selector de región/geo y opción para compartir tu configuración mediante código.
+- **Discord Rich Presence:** muestra tu actividad con tres niveles de privacidad (*Público*, *Privado* o *Desactivado*).
 
 ---
 
-## Más adelante — `BETA v0.4.0`
+## Cancha, Controles y Visuales
 
-- [ ] **Clips y Replays:** Guardado rápido de jugadas en video (MP4) y organizador automático de replays.
+- **Perfiles de Zoom y Resoluciones Estiradas reales:** zoom exacto con perfiles rápidos (*Futsal*, *Big*, *1v1*) y presets estirados (`16:10`, `4:3`, `5:4`) aplicados directamente sobre el `<canvas>`.
+- **Modo Espejo nativo (`F4`) y Modo Puro (`F6`):** inversión de cancha y controles a nivel de sistema manteniendo textos y avatares legibles, más regreso instantáneo al aspecto original de HaxBall.
+- **Personalización competitiva:** color y grosor de borde del balón, grosor de borde de jugadores, escala de líneas de cancha, *Cancha limpia*, calidades gráficas (`Alta / Media / Baja`), colores de equipo, visibilidad de avatares y Anillo TwiceAPP reactivo al patear.
+- **Atajos y `/avatar` rápido:** captura de teclas al primer toque (con soporte real para teclado en español) y selector flotante de `/avatar` favoritos sin abrir el chat.
 
 ---
+
+## Audio Mixer, Chat y Telemetría (HUD)
+
+- **Mezclador de audio independiente:** control de volumen y silencio separado para **patada**, **gol**, **público**, **chat**, **menciones** y **entradas/salidas**, con prueba de sonido integrada.
+- **Alertas de menciones:** palabras clave personalizadas, aviso en pantalla estando de espectador y parpadeo en la barra de tareas si te nombran con la ventana en segundo plano.
+- **HUD de telemetría en vivo:** gráficas de **Ping**, **Jitter**, **Packet Loss** y **FPS**, personalizable en estilo (*Twice* o *Clásico*), modo compacto, opacidad y posición en cualquiera de las 4 esquinas.
+- **Chat adaptable:** modo compacto y transparencia dinámica que vuelve automáticamente al `100%` al escribir.
+
+---
+
+## Acceso Privado
+
+- **Activación única por token y HWID:** verificación silenciosa con licencia vinculada al equipo y bienvenida personalizada al iniciar por primera vez.
+
+---
+
+*Más novedades próximamente.*
 
 <div align="center">
 <sub>Desarrollado por <b>Lyn</b> · TwiceAPP</sub>
